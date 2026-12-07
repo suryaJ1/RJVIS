@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b1013" />
+    <meta name="description" content="A thoughtful AI companion for research, planning, and clear next steps." />
+    <title>Jarvis — your AI companion</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.7"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 11.4a7.8 7.8 0 0 1-8.1 7.6 8.8 8.8 0 0 1-3.2-.6L4 20l1.5-3.7a7.4 7.4 0 0 1-1.7-4.9A7.8 7.8 0 0 1 12 3.8a7.8 7.8 0 0 1 8 7.6Z"/><path d="M8.6 11.8h.1m3.3 0h.1m3.3 0h.1" stroke-linecap="round" stroke-width="2.2"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7"/><path d="M12 7.4v5l3.2 1.9" stroke-linecap="round"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.3 19 6v5.2c0 4.4-2.8 7.8-7 9.5-4.2-1.7-7-5.1-7-9.5V6l7-2.7Z"/><path d="m9.2 11.8 1.8 1.8 3.9-4.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2.9 1.9 6.4 6.2 2.1-6.2 1.9-1.9 6.8-2.1-6.8-6.1-1.9 6.1-2.1L12 2.9Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.2 4.2" stroke-linecap="round"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.8 13.2M21 3l-6.5 18-3.7-7.8L3 9.5 21 3Z" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2" stroke-linecap="round"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.5 2.4 3.7 5.4 3.7 9S14.5 18.6 12 21c-2.5-2.4-3.7-5.4-3.7-9S9.5 5.4 12 3Z"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13.2 2.8-9 11h6.5l-.3 7.4 9.4-11.6h-6.6l.0-6.8Z" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke-linecap="round"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-3.5 0h7"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M13 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V9l-6-6Z"/><path d="M13 3v6h6m-10 4h6m-6 4h6"/></symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#overview" aria-label="Jarvis home" data-view-link="overview">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span class="brand-word">JARVIS<span class="brand-period">.</span></span>
+        </a>
+
+        <div class="workspace-label">YOUR SPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view-link="overview"><svg><use href="#i-grid"/></svg><span>Overview</span></button>
+          <button class="nav-link" data-view-link="conversations"><svg><use href="#i-chat"/></svg><span>Conversations</span><span class="nav-count" id="conversation-count">1</span></button>
+          <button class="nav-link" data-view-link="reminders"><svg><use href="#i-clock"/></svg><span>Reminders</span><span class="nav-count" id="reminder-nav-count">0</span></button>
+          <button class="nav-link" data-view-link="activity"><svg><use href="#i-clock"/></svg><span>Activity</span></button>
+          <button class="nav-link" data-view-link="permissions"><svg><use href="#i-shield"/></svg><span>Permissions</span><span class="nav-dot"></span></button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-card">
+          <div class="sidebar-card-icon"><svg><use href="#i-spark"/></svg></div>
+          <p class="sidebar-card-title">A little more capable</p>
+          <p class="sidebar-card-copy">Connect an AI key to start conversations and research.</p>
+          <button class="text-button" data-open-setup>Set up Jarvis <svg><use href="#i-arrow"/></svg></button>
+        </div>
+        <button class="profile-button" data-open-setup aria-label="Open setup">
+          <span class="avatar">A</span>
+          <span class="profile-copy"><strong>Your workspace</strong><small>Local session</small></span>
+          <svg class="profile-chevron"><use href="#i-chevron"/></svg>
+        </button>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <button class="mobile-menu icon-button" id="menu-button" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+          <div class="breadcrumb"><span>Workspace</span><svg><use href="#i-chevron"/></svg><strong id="page-title">Overview</strong></div>
+          <div class="topbar-right">
+            <button class="install-button" id="install-button" hidden><svg><use href="#i-download"/></svg><span>Install</span></button>
+            <div class="connection-pill" id="connection-pill"><span class="status-led"></span><span id="connection-label">Setup needed</span></div>
+            <button class="signout-button" id="signout-button" hidden>Sign out</button>
+            <button class="topbar-avatar" data-open-setup aria-label="Setup and connection status">A</button>
+          </div>
+        </header>
+
+        <div class="view active" id="view-overview" data-view="overview">
+          <div class="dashboard-grid">
+            <section class="primary-column">
+              <div class="welcome-row">
+                <div>
+                  <p class="eyebrow"><span class="eyebrow-line"></span><span id="today-label">YOUR MONDAY, DECEMBER 7</span></p>
+                  <h1><span id="greeting">Good morning.</span><br /><span class="heading-muted">What’s on your mind?</span></h1>
+                </div>
+                <div class="time-display"><span class="time-dot"></span><span id="local-time">--:--</span><span class="time-zone" id="local-zone">LOCAL</span></div>
+              </div>
+
+              <section class="assistant-card" aria-labelledby="assistant-title">
+                <div class="assistant-card-top">
+                  <div class="assistant-identity">
+                    <div class="assistant-orb" aria-hidden="true"><span class="orb-core"></span><span class="orb-ring ring-one"></span><span class="orb-ring ring-two"></span><span class="orb-glint"></span></div>
+                    <div><div class="assistant-name-row"><span class="assistant-name">JARVIS</span><span class="assistant-badge">PERSONAL AI</span></div><p class="assistant-subtitle" id="assistant-subtitle">Ready when you are</p></div>
+                  </div>
+                  <button class="quiet-icon-button" data-new-chat aria-label="Start a new conversation" title="New conversation"><svg><use href="#i-plus"/></svg></button>
+                </div>
+
+                <div class="conversation" id="conversation" aria-live="polite" aria-label="Conversation with Jarvis">
+                  <article class="message assistant-message welcome-message">
+                    <div class="message-avatar"><span class="mini-orb"></span></div>
+                    <div class="message-body">
+                      <div class="message-meta"><strong>Jarvis</strong><span>just now</span></div>
+                      <p>I’m here for research, clear answers, and a good next step. Connect your AI key to begin. I’ll keep outside actions behind an explicit approval.</p>
+                      <div class="welcome-capabilities" hidden><span><svg><use href="#i-search"/></svg> Web research</span><span><svg><use href="#i-check"/></svg> Thoughtful plans</span></div>
+                    </div>
+                  </article>
+                </div>
+
+                <form class="composer" id="composer">
+                  <label class="sr-only" for="message-input">Message Jarvis</label>
+                  <input class="sr-only" type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.tsv,.txt,.md,.json,.js,.py,.html,.css,.png,.jpg,.jpeg,.webp,.gif" />
+                  <div class="attachment-list" id="attachment-list" hidden></div>
+                  <textarea id="message-input" rows="1" placeholder="Message Jarvis…" maxlength="8000"></textarea>
+                  <div class="composer-bottom">
+                    <div class="composer-tools">
+                      <button class="tool-button" id="attach-button" type="button" aria-label="Attach files" title="Attach a document, spreadsheet, slide deck, image, or code file"><svg><use href="#i-file"/></svg><span>Add file</span></button>
+                      <label class="web-toggle" for="web-search-toggle" title="Allow read-only internet research">
+                        <svg><use href="#i-globe"/></svg><span>Web research</span>
+                        <input type="checkbox" id="web-search-toggle" checked />
+                        <span class="toggle-track"><span></span></span>
+                      </label>
+                      <label class="python-toggle" for="python-analysis-toggle" title="Use the optional sandboxed Python tool for calculations and data analysis">
+                        <input type="checkbox" id="python-analysis-toggle" /><span class="python-toggle-track"><span></span></span><span>Python</span>
+                      </label>
+                      <label class="image-toggle" for="image-generation-toggle" title="Allow Jarvis to create an image for this response">
+                        <input type="checkbox" id="image-generation-toggle" /><span class="image-toggle-track"><span></span></span><span>Images</span>
+                      </label>
+                      <button class="voice-button" id="voice-button" type="button" aria-label="Dictate with your microphone" title="Dictate a message"><svg><use href="#i-mic"/></svg></button>
+                      <span class="composer-note"><svg><use href="#i-lock"/></svg> Sent to OpenAI</span>
+                    </div>
+                    <button class="send-button" type="submit" aria-label="Send message"><svg><use href="#i-send"/></svg></button>
+                  </div>
+                </form>
+                <div class="composer-footnote"><span>Enter to send</span><i></i><span>Shift + Enter for a new line</span><span class="footnote-right">Jarvis can make mistakes. Verify important details.</span></div>
+              </section>
+
+              <section class="suggestion-section" aria-labelledby="suggestion-title">
+                <div class="section-heading"><div><p class="eyebrow small-eyebrow">A FEW WAYS TO BEGIN</p><h2 id="suggestion-title">Make a little progress</h2></div><span class="section-caption">Pick a starting point</span></div>
+                <div class="suggestion-grid">
+                  <button class="suggestion-card" data-prompt="Research the latest developments in AI this week. Summarize the three most useful updates and cite sources.">
+                    <span class="suggestion-icon search-icon"><svg><use href="#i-search"/></svg></span><span class="suggestion-card-text"><strong>Get up to speed</strong><small>Research something current</small></span><svg class="suggestion-arrow"><use href="#i-arrow"/></svg>
+                  </button>
+                  <button class="suggestion-card" data-prompt="Help me turn a goal I’m working on into a practical plan. Ask one question if you need context.">
+                    <span class="suggestion-icon plan-icon"><svg><use href="#i-grid"/></svg></span><span class="suggestion-card-text"><strong>Make a clear plan</strong><small>Find a good next step</small></span><svg class="suggestion-arrow"><use href="#i-arrow"/></svg>
+                  </button>
+                  <button class="suggestion-card" data-prompt="Help me draft a thoughtful reply. Ask me to paste the message and tell you what outcome I want.">
+                    <span class="suggestion-icon draft-icon"><svg><use href="#i-chat"/></svg></span><span class="suggestion-card-text"><strong>Find the right words</strong><small>Shape a message or idea</small></span><svg class="suggestion-arrow"><use href="#i-arrow"/></svg>
+                  </button>
+                </div>
+              </section>
+            </section>
+
+            <aside class="right-column">
+              <section class="side-panel day-panel">
+                <div class="side-panel-heading"><div><p class="eyebrow small-eyebrow">YOUR SPACE</p><h2>At a glance</h2></div><span class="today-chip">TODAY</span></div>
+                <div class="day-empty">
+                  <div class="empty-visual"><span class="empty-ring"></span><span class="empty-dot dot-a"></span><span class="empty-dot dot-b"></span><svg><use href="#i-spark"/></svg></div>
+                  <strong id="glance-reminder-title">A clean slate.</strong><p id="glance-reminder-copy">No reminders yet. Add a local nudge and Jarvis will alert you while this app is open.</p>
+                </div>
+                <button class="outline-button" data-view-link="reminders">Create a reminder <svg><use href="#i-arrow"/></svg></button>
+              </section>
+
+              <section class="side-panel trust-panel">
+                <div class="trust-heading"><span class="trust-icon"><svg><use href="#i-shield"/></svg></span><div><p class="eyebrow small-eyebrow">BUILT AROUND YOUR CHOICE</p><h2>Nothing happens behind your back.</h2></div></div>
+                <div class="trust-list">
+                  <div class="trust-row"><span class="trust-check"><svg><use href="#i-check"/></svg></span><div><strong>Research is read-only</strong><small>Web results never trigger actions.</small></div></div>
+                  <div class="trust-row"><span class="trust-check"><svg><use href="#i-check"/></svg></span><div><strong>External actions need approval</strong><small>Connectors aren’t enabled yet.</small></div></div>
+                  <div class="trust-row"><span class="trust-check"><svg><use href="#i-check"/></svg></span><div><strong>Your key stays server-side</strong><small>It is never included in browser code.</small></div></div>
+                </div>
+                <button class="text-link" data-view-link="permissions">Review permissions <svg><use href="#i-arrow"/></svg></button>
+              </section>
+
+              <div class="model-footnote"><span class="model-dot"></span><span id="model-label">AI connection not configured</span><span class="model-divider">·</span><span>Local app</span></div>
+            </aside>
+          </div>
+        </div>
+
+        <section class="view secondary-view" id="view-conversations" data-view="conversations" hidden>
+          <div class="simple-page-heading"><p class="eyebrow"><span class="eyebrow-line"></span>YOUR SPACE</p><h1>Conversations</h1><p>Only this browser session is available. Your messages are cleared when you start a new chat or close the page.</p></div>
+          <div class="conversation-list-card"><div class="conversation-list-item"><span class="conversation-icon"><svg><use href="#i-chat"/></svg></span><span><strong>Current session</strong><small id="session-caption">Your conversation with Jarvis</small></span><span class="session-active">ACTIVE</span><button class="quiet-icon-button" data-new-chat aria-label="Start a new conversation"><svg><use href="#i-plus"/></svg></button></div></div>
+          <button class="primary-button" data-new-chat><svg><use href="#i-plus"/></svg> Start a new conversation</button>
+          <div class="page-note"><svg><use href="#i-lock"/></svg><p>Conversation history is held in memory in this tab. A database or account connection has not been configured.</p></div>
+        </section>
+
+        <section class="view secondary-view" id="view-reminders" data-view="reminders" hidden>
+          <div class="simple-page-heading"><p class="eyebrow"><span class="eyebrow-line"></span>YOUR SPACE</p><h1>Reminders</h1><p>Small nudges, kept on this device. Reminders can alert you while this app is open.</p></div>
+          <form class="reminder-form" id="reminder-form">
+            <label class="reminder-title-field"><span>WHAT SHOULD I REMIND YOU?</span><input id="reminder-title" name="title" type="text" maxlength="120" placeholder="e.g. Take a stretch break" required /></label>
+            <label class="reminder-time-field"><span>WHEN</span><input id="reminder-time" name="time" type="datetime-local" required /></label>
+            <button class="primary-button" type="submit"><svg><use href="#i-plus"/></svg> Set reminder</button>
+          </form>
+          <div class="reminder-list-card"><div class="reminder-list-heading"><strong>Your reminders</strong><span id="reminder-list-count">0 reminders</span></div><div class="reminder-list" id="reminder-list"></div></div>
+          <button class="outline-button notification-button" id="enable-notifications"><svg><use href="#i-bolt"/></svg><span>Enable desktop notifications</span></button>
+          <div class="page-note"><svg><use href="#i-lock"/></svg><p>Reminders stay in this browser’s local storage. They are checked while Jarvis is open; the app cannot alert you when it is closed. Desktop notification permission is optional.</p></div>
+        </section>
+
+        <section class="view secondary-view" id="view-activity" data-view="activity" hidden>
+          <div class="simple-page-heading"><p class="eyebrow"><span class="eyebrow-line"></span>YOUR SPACE</p><h1>Activity</h1><p>A clear record of work in this session.</p></div>
+          <div class="activity-card"><div class="activity-card-heading"><span>THIS SESSION</span><span class="session-active">LIVE</span></div><div class="activity-list" id="activity-list"><div class="activity-empty"><span class="activity-empty-icon"><svg><use href="#i-clock"/></svg></span><strong>No activity yet</strong><p>Messages and research will appear here as you use Jarvis.</p></div></div></div>
+          <div class="page-note"><svg><use href="#i-shield"/></svg><p>Jarvis cannot send messages, change files, or control connected services in this version.</p></div>
+        </section>
+
+        <section class="view secondary-view" id="view-permissions" data-view="permissions" hidden>
+          <div class="simple-page-heading"><p class="eyebrow"><span class="eyebrow-line"></span>YOUR CHOICES</p><h1>Permissions</h1><p>Jarvis asks for access only when a connected capability needs it. You stay in control.</p></div>
+          <div class="permission-card">
+            <div class="permission-card-heading"><div class="permission-heading-icon"><svg><use href="#i-globe"/></svg></div><div><strong>Web research</strong><small>Search the public web for current information and cite sources.</small></div><label class="switch-control"><input type="checkbox" id="permission-web-toggle" checked /><span></span><span class="sr-only">Allow web research</span></label></div>
+            <div class="permission-details"><span class="permission-status enabled-status" id="web-permission-status"><i></i> Allowed for this session</span><span>Read-only access</span></div>
+          </div>
+          <div class="permission-card">
+            <div class="permission-card-heading"><div class="permission-heading-icon"><svg><use href="#i-file"/></svg></div><div><strong>Files and images</strong><small>Selected attachments are sent to OpenAI only when you submit a message.</small></div><span class="local-badge">USER CHOICE</span></div>
+            <div class="permission-details"><span class="permission-status">Up to four files, 12 MB total</span><span>PDF, office, text, code, and images</span></div>
+          </div>
+          <div class="permission-card">
+            <div class="permission-card-heading"><div class="permission-heading-icon muted-icon"><svg><use href="#i-mic"/></svg></div><div><strong>Voice dictation</strong><small>Your browser may send speech to its own recognition service. Microphone access is requested when you tap the mic.</small></div><span class="local-badge">ON DEMAND</span></div>
+            <div class="permission-details"><span class="permission-status">Microphone permission is optional</span><span>Dictation only</span></div>
+          </div>
+          <div class="permission-card">
+            <div class="permission-card-heading"><div class="permission-heading-icon muted-icon"><svg><use href="#i-bolt"/></svg></div><div><strong>Python analysis</strong><small>An optional hosted Python sandbox can calculate, analyze data, and create downloadable files.</small></div><span class="local-badge">OPT IN</span></div>
+            <div class="permission-details"><span class="permission-status">Disabled unless you select Python</span><span>May use additional API credits</span></div>
+          </div>
+          <div class="permission-card">
+            <div class="permission-card-heading"><div class="permission-heading-icon muted-icon"><svg><use href="#i-spark"/></svg></div><div><strong>Image generation</strong><small>Creates an image when you enable Images for a message.</small></div><span class="local-badge">OPT IN</span></div>
+            <div class="permission-details"><span class="permission-status">Disabled unless you select Images</span><span>Requires API image access</span></div>
+          </div>
+          <div class="permission-card">
+            <div class="permission-card-heading"><div class="permission-heading-icon muted-icon"><svg><use href="#i-bolt"/></svg></div><div><strong>External actions</strong><small>Email, calendar, files, payments, and device controls.</small></div><span class="not-connected-badge">NOT CONNECTED</span></div>
+            <div class="permission-details"><span class="permission-status">No action tools are available</span><span>Approval required when connected</span></div>
+          </div>
+          <div class="permission-card">
+            <div class="permission-card-heading"><div class="permission-heading-icon muted-icon"><svg><use href="#i-lock"/></svg></div><div><strong>Conversation history</strong><small>Messages live in this tab’s memory and aren’t saved to an account.</small></div><span class="local-badge">LOCAL ONLY</span></div>
+            <div class="permission-details"><span class="permission-status">Cleared when the tab closes</span><button class="text-link compact-link" data-new-chat>Clear this session</button></div>
+          </div>
+          <div class="permission-card">
+            <div class="permission-card-heading"><div class="permission-heading-icon muted-icon"><svg><use href="#i-bolt"/></svg></div><div><strong>Desktop reminders</strong><small>Optional browser notifications for local reminders while Jarvis is open.</small></div><button class="text-link compact-link" data-enable-notifications>Enable</button></div>
+            <div class="permission-details"><span class="permission-status" id="notification-permission-status">Not enabled</span><span>Browser permission required</span></div>
+          </div>
+          <div class="page-note"><svg><use href="#i-shield"/></svg><p>This build has no email, calendar, task, or device integrations. You won’t be asked to authorize them until they are added.</p></div>
+        </section>
+
+        <footer class="app-footer"><span>JARVIS <i></i> PERSONAL ASSISTANT</span><span>Designed for focus, built around your choice.</span></footer>
+      </main>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+    <dialog class="setup-dialog" id="setup-dialog" aria-labelledby="setup-title">
+      <button class="dialog-close icon-button" id="close-setup" aria-label="Close setup"><svg><use href="#i-close"/></svg></button>
+      <div class="dialog-mark"><span class="brand-mark"><span></span><span></span><span></span><span></span></span></div>
+      <p class="eyebrow small-eyebrow">A LOCAL CONNECTION</p><h2 id="setup-title">Bring Jarvis online.</h2>
+      <p class="dialog-copy" id="setup-copy">Add an OpenAI API key on this computer to enable conversation and research. Your key stays on the server. Messages and attached files are sent to OpenAI when you submit them.</p>
+      <ol class="setup-steps" id="setup-steps"><li><span>1</span><div><strong>Copy the example</strong><code>Copy-Item .env.example .env</code></div></li><li><span>2</span><div><strong>Add your API key</strong><code>OPENAI_API_KEY=your-key</code></div></li><li><span>3</span><div><strong>Restart Jarvis</strong><code>npm start</code></div></li></ol>
+      <p class="dialog-note"><svg><use href="#i-shield"/></svg> The .env file is ignored by Git. API usage may incur charges on your OpenAI account.</p>
+      <button class="primary-button dialog-done" id="done-setup">Got it</button>
+    </dialog>
+    <dialog class="sensitive-dialog" id="sensitive-dialog" aria-labelledby="sensitive-title">
+      <div class="sensitive-icon"><svg><use href="#i-shield"/></svg></div>
+      <p class="eyebrow small-eyebrow">QUICK PRIVACY CHECK</p>
+      <h2 id="sensitive-title">Review before sending.</h2>
+      <p class="dialog-copy">This message or its files will be sent to OpenAI with the current conversation. Remove passwords, private keys, or financial details before continuing.</p>
+      <div class="sensitive-preview" id="sensitive-preview"></div>
+      <div class="sensitive-actions"><button class="outline-button" id="edit-sensitive">Edit message</button><button class="primary-button" id="confirm-sensitive">Continue &amp; send</button></div>
+    </dialog>
+    <dialog class="login-dialog" id="login-dialog" aria-labelledby="login-title">
+      <div class="dialog-mark"><span class="brand-mark"><span></span><span></span><span></span><span></span></span></div>
+      <p class="eyebrow small-eyebrow">PRIVATE JARVIS WORKSPACE</p>
+      <h2 id="login-title">Sign in to continue.</h2>
+      <p class="dialog-copy">This deployment is protected by its owner. Enter the workspace password to use Jarvis.</p>
+      <form id="login-form" class="login-form"><label for="login-password">WORKSPACE PASSWORD</label><input type="password" id="login-password" autocomplete="current-password" required /><p class="login-error" id="login-error" hidden></p><button class="primary-button" type="submit">Sign in</button></form>
+    </dialog>
+  </body>
+</html>
+
